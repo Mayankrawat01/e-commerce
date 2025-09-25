@@ -1,0 +1,70 @@
+.checkout-page {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 20px;
+  background: #f9f9f9;
+  border-radius: 12px;
+}
+
+.checkout-page h1 {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.cart-summary {
+  margin-bottom: 40px;
+  padding: 20px;
+  background: #fff;
+  border-radius: 10px;
+}
+
+.checkout-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 15px;
+  gap: 15px;
+}
+
+.checkout-item img {
+  border-radius: 8px;
+}
+
+.subtotal {
+  margin-top: 20px;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.shipping-form {
+  background: #fff;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+.shipping-form h2 {
+  margin-bottom: 15px;
+}
+
+.shipping-form input {
+  display: block;
+  width: 100%;
+  margin-bottom: 12px;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+.shipping-form button {
+  width: 100%;
+  padding: 12px;
+  background: #4caf50;
+  color: white;
+  font-size: 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.shipping-form button:hover {
+  background: #45a049;
+}
