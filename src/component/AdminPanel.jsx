@@ -1,12 +1,11 @@
 import React, { useState, useEffect } from "react";
-import './adminPanel.css'
-import { Link, useNavigate } from "react-router-dom";
-
+import './adminPanel.css';
+import { Link } from "react-router-dom";
 
 function AdminPanel() {
   const [products, setProducts] = useState([]);
   const [newProduct, setNewProduct] = useState({ name: "", price: "", image: "" });
-const navigate = useNavigate();
+
   // Load saved products
   useEffect(() => {
     const stored = JSON.parse(localStorage.getItem("products")) || [];
@@ -20,9 +19,12 @@ const navigate = useNavigate();
 
   const addProduct = (e) => {
     e.preventDefault();
-    if (!newProduct.name || !newProduct.price || !newProduct.image) return;
+    if (!newProduct.name || !newProduct.price || !newProduct.image) {
+      console.log("Please fill all fields");
+      return;
+    }
     setProducts([...products, { ...newProduct, id: Date.now() }]);
-    setNewProduct({ name: "", price: "", image: "" });
+    setNewProduct({ name: "", price: "", image: "" }); // Reset form
   };
 
   const deleteProduct = (id) => {
@@ -31,6 +33,8 @@ const navigate = useNavigate();
 
   return (
     <div className="admin-panel">
+      <button><Link to="/">Home Page</Link></button>
+      {/* Removed empty <span> to avoid layout issues */}
       <h1>Admin Panel</h1>
 
       {/* Add Product Form */}
@@ -59,20 +63,21 @@ const navigate = useNavigate();
       {/* Product List */}
       <div className="product-list">
         <h2>Manage Products</h2>
-        {products.map((product) => (
-          <div key={product.id} className="admin-product-card">
-            <img src={product.image} alt={product.name} />
-            <div>
-              <h3>{product.name}</h3>
-              <p>₹{product.price}</p>
+        {products.length === 0 ? (
+          <p>No products added yet.</p>
+        ) : (
+          products.map((product) => (
+            <div key={product.id} className="admin-product-card">
+              <img src={product.image} alt={product.name} />
+              <div>
+                <h3>{product.name}</h3>
+                <p>₹{product.price}</p>
+              </div>
+              <button onClick={() => deleteProduct(product.id)}>Delete</button>
             </div>
-            <button onClick={() => deleteProduct(product.id)}>Delete</button>
-            
-          </div>
-          
-        ))}
+          ))
+        )}
       </div>
-      <button ><Link to='/'>Home Page</Link></button>
     </div>
   );
 }

@@ -45,8 +45,8 @@ function LoginPage() {
             onChange={(e) => setPassword(e.target.value)}
           />
           <button type="submit">Enter</button>
-          <p>
-            Don’t have an account? <Link to="/">Signup here</Link>
+          <p className="para">
+            Don’t have an account? <Link to="/signup">Signup here</Link>
           </p>
         </form>
       </div>

@@ -1,0 +1,138 @@
+/* ====== Reset ====== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: #f2f3f7;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ====== Heading ====== */
+.heading {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.heading h1 {
+  color: #444;
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* ====== Container ====== */
+.container {
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+  padding: 50px 40px;
+  width: 100%;
+  max-width: 380px;
+  backdrop-filter: blur(8px);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.container:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 45px rgba(0, 0, 0, 0.12);
+}
+
+/* ====== Form ====== */
+form {
+  display: flex;
+  flex-direction: column;
+}
+
+form input {
+  margin: 10px 0;
+  padding: 12px 14px;
+  font-size: 15px;
+  border: 2px solid #e0e0e0;
+  border-radius: 10px;
+  outline: none;
+  background: #fafafa;
+  transition: all 0.3s ease;
+}
+
+form input:focus {
+  border-color: #7b5cf1;
+  box-shadow: 0 0 8px rgba(123, 92, 241, 0.3);
+  background: #fff;
+}
+
+/* ====== Button ====== */
+form button {
+  margin-top: 20px;
+  padding: 12px;
+  background: linear-gradient(135deg, #6a5af9, #8360c3);
+  color: white;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+form button:hover {
+  background: linear-gradient(135deg, #5a4be7, #7153c8);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(123, 92, 241, 0.3);
+}
+
+/* ====== Paragraph (Signup link) ====== */
+.para {
+  margin-top: 18px;
+  text-align: center;
+  color: #666;
+  font-size: 14px;
+}
+
+.para a {
+  color: #6a5af9;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.para a:hover {
+  color: #4b37d1;
+}
+
+/* ====== Responsiveness ====== */
+@media (max-width: 768px) {
+  .container {
+    padding: 35px 25px;
+    max-width: 320px;
+  }
+
+  .heading h1 {
+    font-size: 28px;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 30px 20px;
+  }
+
+  .heading h1 {
+    font-size: 24px;
+  }
+
+  form input {
+    font-size: 14px;
+  }
+
+  form button {
+    font-size: 15px;
+  }
+}

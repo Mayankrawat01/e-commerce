@@ -51,7 +51,8 @@ function SignupPage() {
         <h1>Signup-page</h1>
       </div>
       <div className="container">
-        <form onSubmit={handleSignup} autocorrect="off">
+        {/* <form onSubmit={handleSignup} autocorrect="off"> */}
+        <form onSubmit={handleSignup} autoComplete="off">
           <input type="text" placeholder="First Name" name="username" />
           <input type="text" placeholder="Last Name" name="username" />
           <input
@@ -70,10 +71,8 @@ function SignupPage() {
             name="username"
             onChange={(e) => setPassword(e.target.value)}
           />
-          {errors.password && <p className="error"><p style={{ color: "white" }}>{errors.password}</p>}
+          {errors.password && <p className="error">{errors.password}</p>}
           
-
-
 
           <button type="submit">Enter</button>
           <p>
